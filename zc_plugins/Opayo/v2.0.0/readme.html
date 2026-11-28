@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opayo by Elavon - Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f9f9f9;
+        }
+
+        main {
+            background-color: #fff;
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5em;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+            color: #c7254e;
+        }
+
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f5f7fa;
+            font-weight: 600;
+        }
+
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 1.5em 0;
+            padding: 0.5em 1em;
+            background-color: #f4f8fa;
+            color: #555;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #27ae60;
+            border-radius: 12px;
+        }
+
+        .back-to-top {
+            font-size: 14px;
+            font-weight: normal;
+            float: right;
+            text-decoration: none;
+            color: #3498db;
+            margin-top: 6px;
+        }
+
+        .back-to-top:hover {
+            text-decoration: underline;
+        }
+        .meta-header {
+            display: flex;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 1.5em 0;
+        }
+        .meta-left {
+            flex: 0 0 35%;
+            padding: 15px;
+            border-right: 1px solid #ddd;
+        }
+        .meta-right {
+            flex: 1;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        @media (max-width: 768px) {
+            .meta-header {
+                flex-direction: column;
+            }
+            .meta-left {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main id="top">
+    <h1>Opayo by Elavon</h1>
+
+    <div class="meta-header">
+        <div class="meta-left">
+            <strong>Version:</strong> 2.0.0<br>
+            <strong>Release Date:</strong> November 13, 2026<br>
+            <strong>Platform:</strong> Zen Cart 2.2.0 or later<br>
+            <strong>PHP:</strong> 8.2 or newer<br>
+            <strong>Architecture:</strong> Encapsulated plugin<br>
+            <strong>Integration:</strong> Opayo Form, protocol 3.00<br>
+            <strong>Author:</strong> Leonard, ZenExpert<br>
+            <strong>Contact:</strong> <a href="mailto:info@zenexpert.com">e-mail me</a> (considered as quote requests)
+        </div>
+        <div class="meta-right">
+            Thank you for downloading this plugin. Please note that this plugin is installed and used at your own risk. If you are unsure of how to complete the installation procedure documented below, please seek support in the official Forum section (keep in mind Forums are public and work on voluntary basis) or contact me for paid assistance. ZenExpert takes no responsibility for problems related to the installation or use of this plugin.
+        </div>
+    </div>
+
+    <p>Opayo by Elavon is an encapsulated Zen Cart payment module for the Opayo Form integration (previously Sage Pay Form). The customer is sent to the Opayo payment pages to enter card details. The card number never touches your server. Version 2.0.0 replaces the removed PHP <code>mcrypt</code> extension with OpenSSL (AES-128-CBC), so it runs on PHP 8.2 and newer. It installs from <code>zc_plugins</code> through Plugin Manager. No core files are edited.</p>
+
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#migration">Upgrading from Sage Pay Form</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#features-usage">Features & Usage</a>
+            <ul>
+                <li><a href="#checkout">Checkout flow</a></li>
+                <li><a href="#admin-orders">Admin order details</a></li>
+                <li><a href="#test-cards">Sandbox test cards</a></li>
+                <li><a href="#debug">Debug logging</a></li>
+            </ul>
+        </li>
+        <li><a href="#common-issues">Common Issues</a></li>
+        <li><a href="#sources-credits">Sources and Credits</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#license">License</a></li>
+    </ul>
+
+    <h2 id="requirements">Requirements <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <ul>
+        <li>Zen Cart 2.2.0 or later. Encapsulated payment modules are not loaded on Zen Cart 2.0 or 2.1.</li>
+        <li>PHP 8.2 or newer.</li>
+        <li>The PHP OpenSSL extension, with the <code>aes-128-cbc</code> cipher. <code>mcrypt</code> is not used and does not need to be installed.</li>
+        <li>An Opayo by Elavon vendor account with <strong>Form</strong> integration enabled. Direct and Server integrations are not supported by this module.</li>
+        <li>Outbound HTTPS from the store is not required for the payment itself. The browser posts the checkout form to Opayo, and Opayo returns the customer to your checkout.</li>
+    </ul>
+
+    <h2 id="installation">Installation <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Use this section for a store that has never had the Sage Pay Form module installed. If you are replacing <code>sagepay_zc_form</code>, or a copy of this module that was uploaded into <code>includes/</code>, follow <a href="#migration">Upgrading from Sage Pay Form</a> as well. The plugin installer performs that migration when you install it.</p>
+    <ol>
+        <li>Back up the database.</li>
+        <li>Unzip the package. Upload the <code>zc_plugins/Opayo</code> folder into the store's <code>zc_plugins</code> directory, so the manifest is at <code>zc_plugins/Opayo/v2.0.0/manifest.php</code>. Do not copy the module into <code>includes/</code> or <code>admin/includes/</code>.</li>
+        <li>In Zen Cart Admin go to <strong>Plugins > Plugin Manager</strong>.</li>
+        <li>Find <strong>Opayo by Elavon</strong> and click <strong>Install</strong>. This registers the encapsulated plugin. It also renames any existing Sage Pay Form settings and the <code>sagepay_transaction</code> table. See <a href="#migration">Upgrading from Sage Pay Form</a>.</li>
+        <li>Go to <strong>Modules > Payment</strong>. If this is a new store, <strong>Opayo by Elavon</strong> is listed but not installed. Select it and click <strong>Install</strong>. That creates the configuration keys and the <code>opayo_transaction</code> table (the table name includes your <code>DB_PREFIX</code>).</li>
+        <li>If you were already taking Sage Pay payments, the module will already show as installed after step 4, because the old configuration keys were renamed. Do not click Install again.</li>
+        <li>Open the module settings and set <strong>Opayo Vendor Name</strong> and <strong>Encryption Password</strong> from MyOpayo. The encryption password is the Form integration password, not the password you use to log in to MyOpayo. An upgraded store already has these values.</li>
+        <li>Leave <strong>Transaction Mode</strong> on <code>test</code> until a sandbox payment succeeds. Test mode posts to the sandbox gateway.</li>
+        <li>Place a test order. See <a href="#test-cards">Sandbox test cards</a>.</li>
+        <li>When you are ready to take live payments, switch <strong>Transaction Mode</strong> to <code>live</code> and replace the vendor name and encryption password with the live MyOpayo values. Sandbox and live credentials are not interchangeable.</li>
+    </ol>
+
+    <p>Layout inside the plugin. Zen Cart reads these paths from <code>zc_plugins</code>. They are not copied into the store:</p>
+    <pre><code>zc_plugins/Opayo/v2.0.0/manifest.php
+zc_plugins/Opayo/v2.0.0/Installer/ScriptedInstaller.php
+zc_plugins/Opayo/v2.0.0/admin/includes/extra_datafiles/opayo_database_tables.php
+zc_plugins/Opayo/v2.0.0/catalog/includes/extra_datafiles/opayo_database_tables.php
+zc_plugins/Opayo/v2.0.0/catalog/includes/languages/english/modules/payment/lang.opayo_form.php
+zc_plugins/Opayo/v2.0.0/catalog/includes/modules/payment/opayo_form.php
+zc_plugins/Opayo/v2.0.0/catalog/includes/modules/payment/opayo/</code></pre>
+
+    <blockquote>Only an English language file is included. For another language, copy <code>lang.opayo_form.php</code> to <code>zc_plugins/Opayo/v2.0.0/catalog/includes/languages/OTHER/modules/payment/</code> and translate the strings. Do not put that copy in the store's <code>includes/languages</code> directory. The installer removes any copy it finds there, because an encapsulated module must not also live in <code>includes/</code>.</blockquote>
+
+    <h3>MyOpayo account</h3>
+    <ul>
+        <li>Form integration must be enabled on the vendor account.</li>
+        <li>Copy the vendor name and the Form encryption password exactly. They are case sensitive.</li>
+        <li>If MyOpayo restricts transactions by IP address, allow the store server's outbound IP. The payment form is submitted by the customer's browser, but any IP lock on the vendor account still has to permit the integration.</li>
+        <li>Success and failure URLs are sent with each transaction. They both return to Zen Cart's <code>checkout_process</code> page over HTTPS. You do not hard-code them in this module.</li>
+        <li>Live gateway: <code>https://live.opayo.eu.elavon.com/gateway/service/vspform-register.vsp</code></li>
+        <li>Sandbox gateway: <code>https://sandbox.opayo.eu.elavon.com/gateway/service/vspform-register.vsp</code></li>
+    </ul>
+
+    <h2 id="migration">Upgrading from Sage Pay Form <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Version 2.0.0 is a new module code, <code>opayo_form</code>, installed as an encapsulated plugin. It does not reuse the old file names. Installing the plugin in Plugin Manager runs the migration. There is no separate script to upload, and nothing is placed in the catalog root.</p>
+    <p>The migration does not delete rows. It is safe to run more than once. It runs before you open <strong>Modules > Payment</strong>. Clicking Install there, on top of an unmigrated Sage Pay configuration, would create a second set of keys. Let Plugin Manager install the plugin first.</p>
+
+    <h3>What plugin installation changes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Before</th>
+                <th>After</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>MODULE_PAYMENT_SAGEPAY_ZC_FORM_*</code> configuration keys</td>
+                <td><code>MODULE_PAYMENT_OPAYO_FORM_*</code>. Titles and descriptions that say Sage Pay are rewritten to Opayo. Values, including the vendor name and encryption password, are not changed.</td>
+            </tr>
+            <tr>
+                <td><code>sagepay_transaction</code> (with your <code>DB_PREFIX</code>)</td>
+                <td>Renamed to <code>opayo_transaction</code>. If both tables already exist, neither is renamed or dropped.</td>
+            </tr>
+            <tr>
+                <td><code>api_type = sagepay_zc_form</code></td>
+                <td><code>api_type = opayo_form</code></td>
+            </tr>
+            <tr>
+                <td>Orders with <code>payment_module_code = sagepay_zc_form</code></td>
+                <td><code>payment_module_code = opayo_form</code> and <code>payment_method = Credit/Debit Card (Opayo by Elavon)</code></td>
+            </tr>
+            <tr>
+                <td>Old copies of the module under <code>includes/</code> and <code>admin/includes/</code>, and <code>opayo_migrate.php</code> in the catalog root</td>
+                <td>Deleted, including a previous non-encapsulated copy of Opayo. If a file cannot be deleted, plugin installation stops and tells you which path to remove.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Upgrade steps</h3>
+    <ol>
+        <li>Back up the database. This step is not optional.</li>
+        <li>Upload <code>zc_plugins/Opayo</code> as described under <a href="#installation">Installation</a>. You do not need to delete the old Sage Pay files yourself. The installer removes them, including a renamed admin directory, because it uses Zen Cart's admin path rather than a hard-coded <code>admin/</code> folder.</li>
+        <li>In <strong>Plugins > Plugin Manager</strong>, install <strong>Opayo by Elavon</strong>. Read the result. A failure to delete an old file means the plugin was not installed. Delete the file it names and try again.</li>
+        <li>Go to <strong>Modules > Payment</strong>. <strong>Opayo by Elavon</strong> should already be installed, with the vendor name and encryption password carried over. Do not click Install again. Sage Pay Form should no longer be listed.</li>
+        <li>Open the settings. Confirm Transaction Mode. A store that was on the Sage Pay simulator or test server should stay on <code>test</code> until you have checked the new sandbox URL. Confirm the encryption password still matches the password shown in MyOpayo for Form.</li>
+        <li>Open an old order that was paid by card and confirm the Opayo transaction block is still shown (VPSTxId, vendor transaction code, status, AVS/CV2, last four digits).</li>
+        <li>Place a new test order before switching a live store back on.</li>
+    </ol>
+
+    <blockquote>If the plugin is installed but an order was placed before the database rename finished, the payment class still recognises a leftover <code>MODULE_PAYMENT_SAGEPAY_ZC_FORM_*</code> constant on that request. Installing from Plugin Manager is the path that actually rewrites the database. Do not rely on that fallback.</blockquote>
+
+    <h3>After a partial or repeated run</h3>
+    <ul>
+        <li>Installing or upgrading the plugin again only touches rows and keys that are still named Sage Pay. Settings that already say <code>OPAYO_FORM</code> are left alone.</li>
+        <li>If both <code>sagepay_transaction</code> and <code>opayo_transaction</code> exist, the installer does not drop either table. Compare them before you drop anything. It still retags <code>api_type</code> on the Opayo table, and it still retags orders.</li>
+        <li>Removing the payment module under <strong>Modules > Payment</strong> deletes the configuration keys only. It does not drop <code>opayo_transaction</code>.</li>
+        <li>Uninstalling the plugin under Plugin Manager also removes those configuration keys, if the payment module is installed. It does not drop <code>opayo_transaction</code>. Uninstall does not rename the keys back to Sage Pay.</li>
+    </ul>
+
+    <h2 id="configuration">Configuration <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>Settings are under <strong>Modules > Payment > Opayo by Elavon</strong>.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Setting</th>
+                <th>What it does</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Enable Opayo by Elavon</td>
+                <td>Turns the payment method on or off at checkout.</td>
+            </tr>
+            <tr>
+                <td>Opayo Vendor Name</td>
+                <td>The vendor login name from MyOpayo. Not the company name on the invoice.</td>
+            </tr>
+            <tr>
+                <td>Encryption Password</td>
+                <td>The Form integration encryption password. It is the AES key. If it does not match MyOpayo, Opayo rejects the transaction and the return crypt cannot be read.</td>
+            </tr>
+            <tr>
+                <td>Vendor email address</td>
+                <td>Address Opayo uses as <code>VendorEMail</code>. Leave blank to use the Zen Cart store owner address.</td>
+            </tr>
+            <tr>
+                <td>Transaction Mode</td>
+                <td><code>test</code> posts to the sandbox gateway. <code>live</code> posts to the live gateway. In test mode the module also sends billing address <code>88</code> and postcode <code>412</code> so AVS matches the sandbox rules. The customer's real billing address is sent again as soon as you switch to live.</td>
+            </tr>
+            <tr>
+                <td>Transaction Type</td>
+                <td><code>Payment</code> takes the money. <code>Deferred</code> authorises and captures later in MyOpayo. <code>Authenticate</code> only checks the card. Payment is the usual choice.</td>
+            </tr>
+            <tr>
+                <td>Transaction Currency</td>
+                <td><code>Default Currency</code> sends the store default currency. You can force <code>GBP</code>, <code>EUR</code>, or <code>USD</code>. Opayo Form accepts those three. If the store default is something else, pick one of the three explicitly.</td>
+            </tr>
+            <tr>
+                <td>Sort order of display</td>
+                <td>Position in the checkout payment list. Lower numbers appear first.</td>
+            </tr>
+            <tr>
+                <td>Payment Zone</td>
+                <td>Restrict the method to a zone, or leave it available to everyone.</td>
+            </tr>
+            <tr>
+                <td>Set Order Status</td>
+                <td>Status applied to a successful order. <code>0</code> leaves the store default.</td>
+            </tr>
+            <tr>
+                <td>AVS / 3D-Secure</td>
+                <td>Leave both on <strong>Default</strong> unless Opayo has told you to force a rule. Default uses the rules configured on the vendor account.</td>
+            </tr>
+            <tr>
+                <td>Shopping basket</td>
+                <td>Send the cart lines in the Opayo basket field. Default is <code>true</code>.</td>
+            </tr>
+            <tr>
+                <td>Send Email / Email Message</td>
+                <td>Who receives the Opayo confirmation email: neither, vendor and customer, or vendor only. The message is inserted into successful customer emails. Opayo allows only alphanumeric text, up to 7500 characters.</td>
+            </tr>
+            <tr>
+                <td>Debug Mode</td>
+                <td><code>Off</code>, <code>Log File</code>, or <code>Log and Email</code>. See below. Turn it off on a live store when you have finished testing.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="features-usage">Features & Usage <a href="#top" class="back-to-top">&uarr; top</a></h2>
+
+    <h3 id="checkout">Checkout flow</h3>
+    <p>At checkout the module builds the Form registration fields (amount, currency, billing and delivery address, optional basket) and encrypts them with AES-128-CBC. The password is used as both the key and the initialisation vector, which is what the Opayo Form protocol requires. The browser posts <code>VPSProtocol</code> (3.00), <code>TxType</code>, <code>Vendor</code>, and <code>Crypt</code> to Opayo.</p>
+    <p>Opayo collects the card details, including 3D-Secure when your account rules require it, then returns the customer to <code>checkout_process</code> with an encrypted <code>crypt</code> response. Status <code>OK</code>, <code>REGISTERED</code>, or <code>AUTHENTICATED</code> completes the order. Any other status sends the customer back to the payment page with the matching error. The response is decrypted with the same encryption password.</p>
+    <p>The catalog title shown to customers is <strong>Credit/Debit Card (Opayo by Elavon)</strong>.</p>
+
+    <h3 id="admin-orders">Admin order details</h3>
+    <p>On a successful payment the module writes a row to <code>opayo_transaction</code> and the admin order page shows the Opayo transaction id, vendor transaction code, status, authorisation code, AVS/CV2 results, 3D-Secure status, card type, and the last four digits. Capture, void, and refund of a Deferred or Authenticate transaction are done in MyOpayo, not in Zen Cart.</p>
+    <ul>
+        <li><a href="https://live.opayo.eu.elavon.com/myopayo/login/auth" target="_blank">MyOpayo Live</a></li>
+        <li><a href="https://sandbox.opayo.eu.elavon.com/myopayo/login/auth" target="_blank">MyOpayo Sandbox</a></li>
+    </ul>
+
+    <h3 id="test-cards">Sandbox test cards</h3>
+    <p>These cards only work while Transaction Mode is <code>test</code>. Use any future expiry date. In test mode the module forces the billing address fields Opayo expects for an AVS match.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Card</th>
+                <th>Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Visa</td><td><code>4929000000006</code></td></tr>
+            <tr><td>Mastercard</td><td><code>5404000000000001</code></td></tr>
+            <tr><td>Visa Debit / Delta</td><td><code>4462000000000003</code></td></tr>
+            <tr><td>Visa Electron</td><td><code>4917300000000008</code></td></tr>
+            <tr><td>American Express</td><td><code>374200000000004</code></td></tr>
+            <tr><td>JCB</td><td><code>3569990000000009</code></td></tr>
+            <tr><td>Diners</td><td><code>36000000000008</code></td></tr>
+            <tr><td>Solo</td><td><code>6334900000000005</code> issue 01</td></tr>
+            <tr><td>UK Maestro</td><td><code>5641820000000005</code> issue 01</td></tr>
+        </tbody>
+    </table>
+    <ul>
+        <li>CV2 that matches: <code>123</code></li>
+        <li>Billing address number that matches: <code>88</code></li>
+        <li>Billing postcode that matches: <code>412</code></li>
+        <li>3D-Secure password: <code>password</code> (lower case)</li>
+    </ul>
+
+    <h3 id="debug">Debug logging</h3>
+    <p>With debug set to <strong>Log File</strong>, each registration and each return is written under the Zen Cart logs directory (<code>DIR_FS_LOGS</code>, or the SQL cache directory if that is not defined). The file name looks like <code>Opayo_Debug_</code> followed by a timestamp. <strong>Log and Email</strong> also emails that text to the store owner.</p>
+    <p>The log contains the transaction fields and the decrypted response, including the customer name, email, and address. It does not contain the card number. Turn debug off when you have finished, and do not leave old log files in a public directory.</p>
+
+    <h2 id="common-issues">Common Issues <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <ul>
+        <li><strong>The module says "OpenSSL problem" and will not enable.</strong> The server does not have PHP OpenSSL, or <code>aes-128-cbc</code> is missing. Ask the host to enable the OpenSSL extension. Installing <code>mcrypt</code> will not fix it.</li>
+        <li><strong>Opayo returns MALFORMED, INVALID, or the customer is sent back to the payment page immediately.</strong> The encryption password in the module does not match the Form password in MyOpayo, or the vendor name is wrong. Test and live passwords are different. Re-copy the password. There is no extra salt and no separate key.</li>
+        <li><strong>Payments hit the wrong gateway.</strong> Transaction Mode <code>test</code> always uses <code>sandbox.opayo.eu.elavon.com</code>. <code>live</code> always uses <code>live.opayo.eu.elavon.com</code>. The old Sage Pay host names are not used.</li>
+        <li><strong>AVS never matches in test mode.</strong> It should, because test mode overwrites address line 1 and the postcode. If you changed that behaviour, the sandbox only matches address <code>88</code> and postcode <code>412</code>.</li>
+        <li><strong>The currency is rejected.</strong> Opayo Form on this integration accepts GBP, EUR, and USD. Set Transaction Currency to one of those if the store default is another currency.</li>
+        <li><strong>Plugin Manager says Zen Cart 2.2.0 or later is required.</strong> This package is encapsulated. Zen Cart 2.0 and 2.1 do not load payment modules from <code>zc_plugins</code>. Upgrade Zen Cart before installing it.</li>
+        <li><strong>Opayo does not appear under Modules > Payment.</strong> The plugin is not installed, or the folder is not exactly <code>zc_plugins/Opayo/v2.0.0/</code>. Plugin Manager must list it before the payment module can.</li>
+        <li><strong>Both Sage Pay and Opayo show under Modules > Payment.</strong> An old <code>includes/modules/payment/sagepay_zc_form.php</code> is still on disk. Plugin installation deletes it. If that delete failed, remove the file named in the installer error and install the plugin again.</li>
+        <li><strong>Install created a second copy of the settings and the password is the default <code>testvendor</code>.</strong> Modules > Payment > Install was used before Plugin Manager had renamed the Sage Pay keys. Restore the database backup, then install the plugin first. Do not remove the module after the keys have been renamed. Removing it deletes them.</li>
+        <li><strong>Both transaction tables exist.</strong> A previous attempt created <code>opayo_transaction</code> while <code>sagepay_transaction</code> was still there. The installer will not guess which one to keep. Compare the two tables before you drop anything.</li>
+        <li><strong>An old order no longer shows the card result.</strong> The order's <code>payment_module_code</code> is still <code>sagepay_zc_form</code>, or <code>api_type</code> was not updated. Install the plugin again only if Plugin Manager shows it as not installed. The migration updates rows that still have the old values, and it does not need the payment module to be removed. Uninstalling the plugin deletes the Opayo configuration keys.</li>
+    </ul>
+
+    <h2 id="sources-credits">Sources and Credits <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>This module is a PHP 8.2 rebuild of the Zen Cart Sage Pay Form payment module (Zen Cart Development Team, with portions by Nixak), packaged as an encapsulated plugin. The Form registration and response format follows the Opayo / Sage Pay Form Integration and Protocol Guidelines, protocol 3.00. Encryption is OpenSSL AES-128-CBC with PKCS#7 padding. No third-party PHP libraries are included.</p>
+    <p>If you find this module useful, <a href="https://zenexpert.com/shop/donations/donation" target="_blank"><strong>please consider donating via PayPal</strong></a> to ensure this module is supported and improved ($10 - $30 recommended).</p>
+
+    <h2 id="support">Support <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>This plugin comes with limited support. There is an official support thread on the public Forum, but keep in mind that support is on voluntary basis so you might have to wait a while before your question gets answered.</p>
+    <p>Please note that I don't provide support for this module via email for free. Any private support is considered commercial work and will be billed at my standard hourly rate.</p>
+    <p>One question that is often asked - "will the plugin work with a new (future) version of Zen Cart?". Well, give me a minute to pull out my magic crystal ball and see what the future brings... There is no way to guarantee future compatibility, but I'll do my best to keep it compatible with future versions of Zen Cart.</p>
+
+    <h2 id="license">License <a href="#top" class="back-to-top">&uarr; top</a></h2>
+    <p>The plugin is licensed under GPL version 2. The full license text is in <code>license.txt</code> beside this file.</p>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
+    <p>Once again, thank you for downloading this file. As I said at the beginning, I'd be glad to help you if you have any questions relating to this plugin. No guarantees, but I'll do my best to assist.</p>
+
+    <p>Regards,<br>Leonard</p>
+
+</main>
+
+</body>
+</html>

@@ -59,7 +59,7 @@ zc_plugins/Opayo/v2.0.0/catalog/includes/modules/payment/opayo_form.php
 zc_plugins/Opayo/v2.0.0/catalog/includes/modules/payment/opayo/
 ```
 
-> **Note:** Only an English language file is included. For another language, copy `lang.opayo_form.php` to `zc_plugins/Opayo/v2.0.0/catalog/includes/languages/OTHER/modules/payment/` and translate the strings. Do not place a copy in the store's `includes/languages` directory—the installer removes any copy found there because an encapsulated module must not also live in `includes/`.
+> **Note:** Only an English language file is included. For another language, copy `lang.opayo_form.php` to `zc_plugins/Opayo/v2.0.0/catalog/includes/languages/OTHER/modules/payment/` and translate the strings. Do not place a copy in the store's `includes/languages` directory - the installer removes any copy found there because an encapsulated module must not also live in `includes/`.
 
 ### MyOpayo Account Notes
 *   Form integration must be enabled on the vendor account.
